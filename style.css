@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #3a0ca3, #7209b7);
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 620px;
+  height: 620px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+#status {
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 70px;
+  margin-bottom: 20px;;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: boardAppear 0.8s ease forwards;
+}
+
+@keyframes boardAppear {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cell {
+  width: 100px;
+  height: 90px;
+  background: #f1f1f1;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+  padding-bottom: 0px;
+}
+
+.cell:hover {
+  background: #e0e0e0;
+}
+
+button {
+  padding: 10px 20px;
+  background: #3a0ca3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.mark {
+  width: 60px;
+  height: 60px;
+}
+
+.mark line {
+  stroke: #3a0ca3;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawX 0.4s forwards;
+}
+
+.mark circle {
+  fill: none;
+  stroke: #7209b7;
+  stroke-width: 8;
+  stroke-dasharray: 188;
+  stroke-dashoffset: 188;
+  animation: drawO 0.4s forwards;
+}
+
+@keyframes drawX {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawO {
+  to { stroke-dashoffset: 0; }
+}
+.win {
+  animation: winPop 0.5s ease;
+  color: green;
+}
+
+@keyframes winPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
